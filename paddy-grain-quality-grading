@@ -1,0 +1,1381 @@
+# PART A — FRONTEND (HTML markup + CSS)
+
+## A.1 CSS — Design System
+
+### Global stylesheet (earthy green / warm neutral theme)
+`src/styles.css`
+
+Defines the colour palette (oklch), gradients, shadows, fonts and print rules.
+
+```css
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.012 95);
+  --foreground: oklch(0.26 0.03 130);
+  --card: oklch(0.998 0.006 95);
+  --card-foreground: oklch(0.26 0.03 130);
+  --popover: oklch(0.998 0.006 95);
+  --popover-foreground: oklch(0.26 0.03 130);
+  --primary: oklch(0.52 0.13 143);
+  --primary-foreground: oklch(0.985 0.012 95);
+  --secondary: oklch(0.94 0.03 92);
+  --secondary-foreground: oklch(0.33 0.05 110);
+  --muted: oklch(0.945 0.018 95);
+  --muted-foreground: oklch(0.51 0.03 110);
+  --accent: oklch(0.78 0.14 78);
+  --accent-foreground: oklch(0.27 0.05 80);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.985 0.012 95);
+  --border: oklch(0.89 0.02 95);
+  --input: oklch(0.89 0.02 95);
+  --ring: oklch(0.52 0.13 143);
+
+  --grain-leaf: oklch(0.62 0.14 145);
+  --grain-husk: oklch(0.8 0.13 80);
+  --grain-earth: oklch(0.45 0.07 60);
+  --success: oklch(0.58 0.14 150);
+  --warning: oklch(0.75 0.15 70);
+
+  --gradient-hero: linear-gradient(
+    140deg,
+    oklch(0.97 0.03 120) 0%,
+    oklch(0.96 0.05 95) 55%,
+    oklch(0.93 0.06 80) 100%
+  );
+  --gradient-leaf: linear-gradient(135deg, oklch(0.52 0.13 143), oklch(0.66 0.15 135));
+  --shadow-soft: 0 1px 2px oklch(0.4 0.05 110 / 0.06), 0 12px 32px -12px oklch(0.4 0.08 110 / 0.22);
+
+  --chart-1: oklch(0.62 0.14 145);
+  --chart-2: oklch(0.78 0.14 78);
+  --chart-3: oklch(0.55 0.11 60);
+  --chart-4: oklch(0.66 0.16 30);
+  --chart-5: oklch(0.45 0.07 200);
+  --sidebar: oklch(0.97 0.015 95);
+  --sidebar-foreground: oklch(0.26 0.03 130);
+  --sidebar-primary: oklch(0.52 0.13 143);
+  --sidebar-primary-foreground: oklch(0.985 0.012 95);
+  --sidebar-accent: oklch(0.94 0.03 92);
+  --sidebar-accent-foreground: oklch(0.33 0.05 110);
+  --sidebar-border: oklch(0.89 0.02 95);
+  --sidebar-ring: oklch(0.52 0.13 143);
+}
+
+@theme inline {
+  --color-grain-leaf: var(--grain-leaf);
+  --color-grain-husk: var(--grain-husk);
+  --color-grain-earth: var(--grain-earth);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: "Manrope", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-leaf {
+  background-image: var(--gradient-leaf);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+```
+
+
+## A.2 HTML Shell and Layout
+
+### Root HTML document, page layout and footer
+`src/routes/__root.tsx` (extract)
+
+The `<html>`, `<head>` and `<body>` skeleton, with header, main content area and footer.
+
+```tsx
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <I18nProvider>
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader />
+          <main className="flex-1">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
+        <Toaster position="top-center" />
+      </I18nProvider>
+    </QueryClientProvider>
+  );
+}
+
+function Footer() {
+  const { t } = useI18n();
+  return (
+    <footer className="no-print border-t border-border bg-secondary/40 py-8">
+      <div className="mx-auto max-w-6xl px-4 text-sm text-muted-foreground">
+        <p className="font-semibold text-foreground">{t("app.name")}</p>
+        <p className="mt-1">{t("app.tagline")}</p>
+        <p className="mt-3">{t("footer.note")}</p>
+      </div>
+    </footer>
+  );
+}
+```
+
+### Header with navigation and language toggle (English / Tamil)
+`src/components/SiteHeader.tsx`
+
+Responsive navigation bar with a language switch.
+
+```tsx
+import { Link } from "@tanstack/react-router";
+import { Leaf } from "lucide-react";
+import { useI18n, languages } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+export function SiteHeader() {
+  const { t, lang, setLang } = useI18n();
+
+  const navItems = [
+    { to: "/", label: t("nav.home") },
+    { to: "/analyze", label: t("nav.analyze") },
+    { to: "/history", label: t("nav.history") },
+  ] as const;
+
+  return (
+    <header className="no-print sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+        <Link to="/" className="flex min-w-0 items-center gap-2">
+          <span className="bg-leaf flex size-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground">
+            <Leaf className="size-5" />
+          </span>
+          <span className="truncate text-base font-semibold tracking-tight">{t("app.name")}</span>
+        </Link>
+
+        <nav className="ml-auto hidden items-center gap-1 sm:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              activeProps={{ className: "bg-secondary text-foreground" }}
+              activeOptions={{ exact: item.to === "/" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-1 rounded-full border border-border bg-card p-1 sm:ml-2">
+          {languages.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              onClick={() => setLang(l.code)}
+              aria-pressed={lang === l.code}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+                lang === l.code
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <nav className="no-print flex gap-1 border-t border-border/60 px-4 py-2 sm:hidden">
+        {navItems.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className="flex-1 rounded-lg px-3 py-2 text-center text-sm font-medium text-muted-foreground"
+            activeProps={{ className: "bg-secondary text-foreground" }}
+            activeOptions={{ exact: item.to === "/" }}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
+```
+
+
+## A.3 Pages
+
+### Landing page
+`src/routes/index.tsx`
+
+Hero section, problem statement and 3-step 'How it works'.
+
+```tsx
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Camera, ScanLine, FileCheck2, Clock3, Scale, Eye, ArrowRight } from "lucide-react";
+import heroImage from "@/assets/hero-paddy.jpg";
+import { useI18n } from "@/lib/i18n";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "GrainSense AI — Instant paddy grain quality grading" },
+      {
+        name: "description",
+        content:
+          "Upload a paddy sample photo and get an AI grade in seconds: defect breakdown and a shareable quality report for farmers, FPOs and procurement centres.",
+      },
+      { property: "og:title", content: "GrainSense AI — Instant paddy grain quality grading" },
+      {
+        property: "og:description",
+        content:
+          "CNN-based grain defect analysis gives one objective quality grade from a photo in under a minute.",
+      },
+    ],
+  }),
+  component: Landing,
+});
+
+function Landing() {
+  const { t } = useI18n();
+
+  const problems = [
+    { icon: Clock3, title: t("problem.1.title"), body: t("problem.1.body") },
+    { icon: Scale, title: t("problem.2.title"), body: t("problem.2.body") },
+    { icon: Eye, title: t("problem.3.title"), body: t("problem.3.body") },
+  ];
+
+  const steps = [
+    { icon: Camera, title: t("how.1.title"), body: t("how.1.body") },
+    { icon: ScanLine, title: t("how.2.title"), body: t("how.2.body") },
+    { icon: FileCheck2, title: t("how.3.title"), body: t("how.3.body") },
+  ];
+
+  return (
+    <div>
+      <section className="bg-hero">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2 md:items-center md:py-20">
+          <div>
+            <span className="inline-flex rounded-full border border-primary/25 bg-card px-3 py-1 text-xs font-medium text-primary">
+              {t("hero.badge")}
+            </span>
+            <h1 className="mt-4 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
+              {t("hero.title")}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {t("hero.subtitle")}
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link
+                to="/analyze"
+                className="bg-leaf shadow-soft inline-flex h-14 items-center justify-center gap-2 rounded-2xl px-7 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                {t("hero.cta")}
+                <ArrowRight className="size-5" />
+              </Link>
+              <Link
+                to="/history"
+                className="inline-flex h-14 items-center justify-center rounded-2xl border border-border bg-card px-7 text-base font-semibold transition-colors hover:bg-secondary"
+              >
+                {t("hero.secondary")}
+              </Link>
+            </div>
+          </div>
+
+          <div className="shadow-soft overflow-hidden rounded-3xl">
+            <img
+              src={heroImage}
+              alt={t("hero.imageAlt")}
+              width={1600}
+              height={1104}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("problem.title")}</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {problems.map((p) => (
+            <div key={p.title} className="rounded-2xl border border-border bg-card p-5">
+              <p.icon className="size-6 text-grain-earth" />
+              <h3 className="mt-3 font-semibold">{p.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-secondary/50">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("how.title")}</h2>
+          <p className="mt-2 text-muted-foreground">{t("how.subtitle")}</p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="shadow-soft rounded-2xl border border-border bg-card p-6">
+                <div className="flex items-center gap-3">
+                  <span className="bg-leaf flex size-11 items-center justify-center rounded-xl text-primary-foreground">
+                    <s.icon className="size-5" />
+                  </span>
+                  <span className="text-sm font-semibold text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8">
+            <Link
+              to="/analyze"
+              className="bg-leaf inline-flex h-14 items-center justify-center gap-2 rounded-2xl px-7 text-base font-semibold text-primary-foreground"
+            >
+              {t("hero.cta")}
+              <ArrowRight className="size-5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+```
+
+
+### Upload & Analyze page
+`src/routes/analyze.tsx`
+
+Drag-and-drop zone, mobile camera capture and Analyze button.
+
+```tsx
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+import { Camera, ImageUp, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { useI18n } from "@/lib/i18n";
+import { analyzeGrainSample } from "@/lib/grain-analysis";
+import { makeThumbnail, saveReason, saveScan, saveThumbnail } from "@/lib/scan-store";
+
+export const Route = createFileRoute("/analyze")({
+  head: () => ({
+    meta: [
+      { title: "Analyze a paddy sample — GrainSense AI" },
+      {
+        name: "description",
+        content:
+          "Upload or capture a paddy grain photo and get an instant AI quality grade.",
+      },
+      { property: "og:title", content: "Analyze a paddy sample — GrainSense AI" },
+      {
+        property: "og:description",
+        content: "Upload or capture a grain photo and get an instant AI quality grade.",
+      },
+    ],
+  }),
+  component: AnalyzePage,
+});
+
+function AnalyzePage() {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
+
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  function acceptFile(f: File | undefined) {
+    if (!f || !f.type.startsWith("image/")) return;
+    setFile(f);
+    setPreview(URL.createObjectURL(f));
+  }
+
+  async function onAnalyze() {
+    if (!file) {
+      toast.error(t("upload.needImage"));
+      return;
+    }
+    setBusy(true);
+    try {
+      const result = await analyzeGrainSample(file);
+      const scan = await saveScan(result);
+      if (result.reason) saveReason(scan.id, result.reason);
+      try {
+        saveThumbnail(scan.id, await makeThumbnail(file));
+      } catch {
+        /* thumbnail is optional */
+      }
+      navigate({ to: "/report/$scanId", params: { scanId: scan.id } });
+    } catch (err) {
+      console.error(err);
+      toast.error(
+        err instanceof Error && err.message === "NOT_GRAIN" ? t("upload.notGrain") : t("upload.failed"),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("upload.title")}</h1>
+      <p className="mt-2 text-muted-foreground">{t("upload.subtitle")}</p>
+
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          acceptFile(e.dataTransfer.files[0]);
+        }}
+        className={`mt-6 rounded-3xl border-2 border-dashed p-5 text-center transition-colors ${
+          dragging ? "border-primary bg-primary/5" : "border-border bg-card"
+        }`}
+      >
+        {preview ? (
+          <img
+            src={preview}
+            alt={t("result.sample")}
+            className="mx-auto max-h-72 w-full rounded-2xl object-cover"
+          />
+        ) : (
+          <div className="py-8">
+            <ImageUp className="mx-auto size-10 text-muted-foreground" />
+            <p className="mt-3 font-medium">{t("upload.drop")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("upload.or")}</p>
+          </div>
+        )}
+
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-2xl border border-border bg-background px-5 py-3.5 font-semibold transition-colors hover:bg-secondary"
+          >
+            <ImageUp className="size-5" />
+            {preview ? t("upload.change") : t("upload.browse")}
+          </button>
+          <button
+            type="button"
+            onClick={() => cameraRef.current?.click()}
+            className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-2xl border border-border bg-background px-5 py-3.5 font-semibold transition-colors hover:bg-secondary"
+          >
+            <Camera className="size-5" />
+            {t("upload.camera")}
+          </button>
+        </div>
+
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => acceptFile(e.target.files?.[0])}
+        />
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          hidden
+          onChange={(e) => acceptFile(e.target.files?.[0])}
+        />
+      </div>
+
+      <button
+        type="button"
+        onClick={onAnalyze}
+        disabled={busy}
+        className="bg-leaf shadow-soft mt-6 inline-flex h-16 w-full items-center justify-center gap-2 rounded-2xl text-lg font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-70"
+      >
+        {busy && <Loader2 className="size-5 animate-spin" />}
+        {busy ? t("upload.analyzing") : t("upload.analyze")}
+      </button>
+    </div>
+  );
+}
+```
+
+
+### Report page
+`src/routes/report.$scanId.tsx`
+
+Healthy / Not healthy verdict, grade badge, quality score, defect bars, print (PDF) and share.
+
+```tsx
+import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { CheckCircle2, AlertTriangle, Download, Share2 } from "lucide-react";
+import { toast } from "sonner";
+import { GradeBadge } from "@/components/GradeBadge";
+import { useI18n } from "@/lib/i18n";
+import { defectsOf, getReason, getScan, getThumbnail } from "@/lib/scan-store";
+
+export const Route = createFileRoute("/report/$scanId")({
+  head: () => ({
+    meta: [
+      { title: "Grain quality report — GrainSense AI" },
+      {
+        name: "description",
+        content:
+          "Grade, defect breakdown and combined quality score for your paddy sample.",
+      },
+      { property: "og:title", content: "Grain quality report — GrainSense AI" },
+      {
+        property: "og:description",
+        content: "Grade, defect breakdown and quality score for your paddy sample.",
+      },
+    ],
+  }),
+  component: ReportPage,
+});
+
+function ReportPage() {
+  const { scanId } = useParams({ from: "/report/$scanId" });
+  const { t } = useI18n();
+  const [thumb, setThumb] = useState<string | null>(null);
+
+  const [reason, setReason] = useState<string | null>(null);
+  useEffect(() => {
+    setThumb(getThumbnail(scanId));
+    setReason(getReason(scanId));
+  }, [scanId]);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["scan", scanId],
+    queryFn: () => getScan(scanId),
+  });
+
+  if (isLoading) {
+    return <p className="mx-auto max-w-3xl px-4 py-16 text-muted-foreground">{t("result.loading")}</p>;
+  }
+  if (!data) {
+    return <p className="mx-auto max-w-3xl px-4 py-16 text-muted-foreground">{t("result.notFound")}</p>;
+  }
+
+  const defects = defectsOf(data);
+  const score = Number(data.quality_score);
+
+  const rows = [
+    { label: t("result.broken"), value: defects.broken, color: "var(--chart-1)" },
+    { label: t("result.chalky"), value: defects.chalky, color: "var(--chart-2)" },
+    { label: t("result.foreign"), value: defects.foreign, color: "var(--chart-4)" },
+    { label: t("result.immature"), value: defects.immature, color: "var(--chart-3)" },
+  ];
+
+  async function share() {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "GrainSense AI", url });
+        return;
+      } catch {
+        /* cancelled */
+      }
+    }
+    await navigator.clipboard.writeText(url);
+    toast.success(url);
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("result.title")}</h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {new Date(data.created_at).toLocaleString()}
+      </p>
+
+      <div
+        className={`mt-6 flex items-center gap-4 rounded-3xl border-2 p-5 sm:p-6 ${
+          data.qualified
+            ? "border-success/60 bg-success/10"
+            : "border-destructive/60 bg-destructive/10"
+        }`}
+      >
+        {data.qualified ? (
+          <CheckCircle2 className="size-12 shrink-0 text-success" />
+        ) : (
+          <AlertTriangle className="size-12 shrink-0 text-destructive" />
+        )}
+        <div>
+          <p className="text-sm font-medium text-muted-foreground">{t("result.verdict")}</p>
+          <p
+            className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${
+              data.qualified ? "text-success" : "text-destructive"
+            }`}
+          >
+            {data.qualified ? t("result.qualified") : t("result.notQualified")}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {data.qualified ? t("result.healthyBody") : t("result.notHealthyBody")}
+          </p>
+          {reason && (
+            <p className="mt-2 text-sm">
+              <span className="font-semibold">{t("result.aiReason")}:</span> {reason}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="shadow-soft mt-6 overflow-hidden rounded-3xl border border-border bg-card">
+        <div className="bg-hero flex flex-wrap items-center justify-between gap-4 p-6">
+          <div>
+            <p className="text-sm font-medium text-muted-foreground">{t("result.grade")}</p>
+            <div className="mt-2">
+              <GradeBadge grade={data.grade} size="lg" />
+            </div>
+          </div>
+
+          <div className="text-right">
+            <p className="text-sm font-medium text-muted-foreground">{t("result.score")}</p>
+            <p className="text-5xl font-bold tracking-tight text-primary">{score}</p>
+            <p className="text-sm text-muted-foreground">/ 100</p>
+          </div>
+        </div>
+
+        <div className="grid gap-6 p-6 sm:grid-cols-2">
+          <div>
+            <h2 className="font-semibold">{t("result.defects")}</h2>
+            <ul className="mt-4 space-y-3.5">
+              {rows.map((r) => (
+                <li key={r.label}>
+                  <div className="flex justify-between text-sm">
+                    <span>{r.label}</span>
+                    <span className="font-semibold">{r.value}%</span>
+                  </div>
+                  <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-secondary">
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${Math.min(100, r.value * 5)}%`,
+                        backgroundColor: r.color,
+                      }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-4">
+            {thumb && (
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">{t("result.sample")}</p>
+                <img
+                  src={thumb}
+                  alt={t("result.sample")}
+                  loading="lazy"
+                  className="mt-2 w-full rounded-2xl object-cover"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="no-print mt-6 flex flex-col gap-3 sm:flex-row">
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="inline-flex h-14 shrink-0 items-center sm:flex-1 justify-center gap-2 rounded-2xl border border-border bg-card font-semibold transition-colors hover:bg-secondary"
+        >
+          <Download className="size-5" />
+          {t("result.download")}
+        </button>
+        <button
+          type="button"
+          onClick={share}
+          className="inline-flex h-14 shrink-0 items-center sm:flex-1 justify-center gap-2 rounded-2xl border border-border bg-card font-semibold transition-colors hover:bg-secondary"
+        >
+          <Share2 className="size-5" />
+          {t("result.share")}
+        </button>
+        <Link
+          to="/analyze"
+          className="bg-leaf inline-flex h-14 shrink-0 items-center sm:flex-1 justify-center rounded-2xl font-semibold text-primary-foreground"
+        >
+          {t("result.new")}
+        </Link>
+      </div>
+    </div>
+  );
+}
+```
+
+
+### History page
+`src/routes/history.tsx`
+
+List of past scans with grade and date filters.
+
+```tsx
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { GradeBadge } from "@/components/GradeBadge";
+import { useI18n } from "@/lib/i18n";
+import { getThumbnail, listScans } from "@/lib/scan-store";
+
+export const Route = createFileRoute("/history")({
+  head: () => ({
+    meta: [
+      { title: "Scan history — GrainSense AI" },
+      {
+        name: "description",
+        content: "Browse and filter every paddy sample graded on this device by grade or date.",
+      },
+      { property: "og:title", content: "Scan history — GrainSense AI" },
+      {
+        property: "og:description",
+        content: "Browse and filter every paddy sample you have graded.",
+      },
+    ],
+  }),
+  component: HistoryPage,
+});
+
+const grades = ["A", "B", "C", "Reject"] as const;
+
+function HistoryPage() {
+  const { t } = useI18n();
+  const [grade, setGrade] = useState<string>("all");
+  const [from, setFrom] = useState("");
+
+  const { data, isLoading } = useQuery({ queryKey: ["scans"], queryFn: listScans });
+
+  const scans = useMemo(() => {
+    return (data ?? []).filter((s) => {
+      if (grade !== "all" && s.grade !== grade) return false;
+      if (from && new Date(s.created_at) < new Date(from)) return false;
+      return true;
+    });
+  }, [data, grade, from]);
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("history.title")}</h1>
+      <p className="mt-2 text-muted-foreground">{t("history.subtitle")}</p>
+
+      <div className="mt-6 flex flex-wrap items-end gap-3">
+        <div>
+          <label htmlFor="grade" className="text-sm font-medium text-muted-foreground">
+            {t("history.filterGrade")}
+          </label>
+          <select
+            id="grade"
+            value={grade}
+            onChange={(e) => setGrade(e.target.value)}
+            className="mt-1.5 block h-12 rounded-xl border border-input bg-card px-3 font-medium"
+          >
+            <option value="all">{t("history.all")}</option>
+            {grades.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="from" className="text-sm font-medium text-muted-foreground">
+            {t("history.from")}
+          </label>
+          <input
+            id="from"
+            type="date"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+            className="mt-1.5 block h-12 rounded-xl border border-input bg-card px-3 font-medium"
+          />
+        </div>
+        {(grade !== "all" || from) && (
+          <button
+            type="button"
+            onClick={() => {
+              setGrade("all");
+              setFrom("");
+            }}
+            className="h-12 rounded-xl border border-border px-4 font-medium transition-colors hover:bg-secondary"
+          >
+            {t("history.clear")}
+          </button>
+        )}
+      </div>
+
+      {isLoading ? (
+        <p className="mt-10 text-muted-foreground">{t("history.loading")}</p>
+      ) : scans.length === 0 ? (
+        <p className="mt-10 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">
+          {t("history.empty")}
+        </p>
+      ) : (
+        <ul className="mt-6 space-y-3">
+          {scans.map((s) => {
+            const thumb = getThumbnail(s.id);
+            return (
+              <li key={s.id}>
+                <Link
+                  to="/report/$scanId"
+                  params={{ scanId: s.id }}
+                  className="shadow-soft flex items-center gap-4 rounded-2xl border border-border bg-card p-3 transition-colors hover:bg-secondary/50"
+                >
+                  {thumb ? (
+                    <img
+                      src={thumb}
+                      alt=""
+                      loading="lazy"
+                      className="size-16 shrink-0 rounded-xl object-cover"
+                    />
+                  ) : (
+                    <div className="size-16 shrink-0 rounded-xl bg-secondary" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-muted-foreground">
+                      {new Date(s.created_at).toLocaleString()}
+                    </p>
+                    <p className="mt-1 font-semibold">
+                      <span className="text-muted-foreground">{s.quality_score}/100</span>
+                    </p>
+                  </div>
+                  <GradeBadge grade={s.grade} size="sm" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+```
+
+
+### Grade badge component
+`src/components/GradeBadge.tsx`
+
+Colour-coded badge for Grade A / B / C / Reject.
+
+```tsx
+import { cn } from "@/lib/utils";
+import type { Grade } from "@/lib/grain-analysis";
+
+const styles: Record<Grade, string> = {
+  A: "bg-primary text-primary-foreground",
+  B: "bg-grain-leaf/85 text-primary-foreground",
+  C: "bg-accent text-accent-foreground",
+  Reject: "bg-destructive text-destructive-foreground",
+};
+
+export function GradeBadge({
+  grade,
+  size = "md",
+  label,
+}: {
+  grade: Grade;
+  size?: "sm" | "md" | "lg";
+  label?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center justify-center rounded-full font-semibold tracking-tight",
+        styles[grade],
+        size === "sm" && "px-3 py-1 text-xs",
+        size === "md" && "px-4 py-1.5 text-sm",
+        size === "lg" && "px-7 py-3 text-2xl",
+      )}
+    >
+      {label ?? (grade === "Reject" ? grade : `Grade ${grade}`)}
+    </span>
+  );
+}
+```
+
+
+### Language configuration (extract)
+`src/lib/i18n.tsx`
+
+All UI text is kept in a translation dictionary so more languages can be added.
+
+```tsx
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "en" | "ta";
+
+/**
+ * All UI strings live here. Add a new language by adding a key to `translations`
+ * and to `languages` — no component changes required.
+ */
+export const languages: { code: Lang; label: string }[] = [
+  { code: "en", label: "English" },
+  { code: "ta", label: "தமிழ்" },
+];
+
+const en = {
+```
+
+
+---
+
+# PART B — BACKEND
+
+### B.1 Server function (API endpoint)
+`src/lib/grain-ai.functions.ts`
+
+Validates the uploaded image (must be an image data URL, max ~8 MB) and calls the AI module on the server.
+
+```ts
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const Input = z.object({
+  imageDataUrl: z.string().startsWith("data:image/").max(8_000_000),
+});
+
+export const assessGrainWithAI = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => Input.parse(d))
+  .handler(async ({ data }) => {
+    const { runGrainAssessment } = await import("./grain-ai.server");
+    return runGrainAssessment(data.imageDataUrl);
+  });
+```
+
+
+### B.2 AI grain assessment (server-side)
+`src/lib/grain-ai.server.ts`
+
+Sends the image to the vision model with an FCI/BIS-based inspector prompt, rejects non-grain images, and returns defect percentages as structured JSON.
+
+```ts
+import { createOpenAI } from "@ai-sdk/openai";
+import { Output, streamText } from "ai";
+import { z } from "zod";
+
+const Schema = z.object({
+  isGrainImage: z.boolean(),
+  healthy: z.boolean(),
+  broken: z.number(),
+  chalky: z.number(),
+  foreign: z.number(),
+  immature: z.number(),
+  reason: z.string(),
+});
+
+export type GrainAssessment = z.infer<typeof Schema>;
+
+export async function runGrainAssessment(imageDataUrl: string) {
+  const apiKey = process.env["LOVABLE_API_KEY"];
+  if (!apiKey) throw new Error("AI is not configured");
+
+  const provider = createOpenAI({
+    baseURL: "https://ai.gateway.lovable.dev/v1",
+    apiKey,
+    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+  });
+
+  const result = streamText({
+    model: provider.responses("openai/gpt-6-astra"),
+    maxRetries: 0,
+    output: Output.object({ schema: Schema }),
+    system: [
+      "You are a certified paddy (Oryza sativa) grain quality inspector following FCI / BIS paddy grading practice.",
+      "STEP 1 - GATE: Decide if the photo shows a sample of PADDY or RICE kernels (rough paddy with golden/brown husk, brown rice, or milled white rice kernels: slender/medium/bold elongated grains, 5-8 mm, with husk ridges or smooth translucent endosperm).",
+      "Set isGrainImage=false for ANYTHING else: wheat, maize, barley, millets, sorghum, pulses/dal, beans, seeds, sand, soil, food dishes, cooked rice, paddy plants/fields, people, animals, documents, screenshots, blurry or unclear photos. When false, set healthy=false, all percentages 0, and reason explaining what you see instead.",
+      "STEP 2 - GRADE (only if paddy/rice): estimate as percentages of visible kernels (0-100, one decimal): broken (kernels < 3/4 full length, fragments), chalky (opaque white belly/core or discoloured/yellow/black-tipped), foreign (stones, mud balls, straw, chaff, weed seeds, other grains), immature (green, shrivelled, thin or empty husks).",
+      "healthy=true only if: broken <= 10, chalky <= 8, foreign <= 2, immature <= 6, and no mould, insect holes or pest damage.",
+      "'reason' is one short plain sentence a farmer can understand.",
+    ].join(" "),
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "text", text: "Assess the visible grain health of this sample." },
+          { type: "file", mediaType: "image/jpeg", data: imageDataUrl },
+        ],
+      },
+    ],
+    providerOptions: {
+      openai: {
+        store: false,
+        forceReasoning: true,
+        reasoningEffort: "low",
+        include: ["reasoning.encrypted_content"],
+      },
+    },
+  });
+
+  const out = (await result.output) as GrainAssessment;
+  const clamp = (n: number) => +Math.max(0, Math.min(100, n)).toFixed(1);
+  return {
+    ...out,
+    broken: clamp(out.broken),
+    chalky: clamp(out.chalky),
+    foreign: clamp(out.foreign),
+    immature: clamp(out.immature),
+  };
+}
+```
+
+
+### B.3 Grading service layer
+`src/lib/grain-analysis.ts`
+
+Scoring formula, grade thresholds and the final Qualified / Not qualified decision. Setting `VITE_CNN_ENDPOINT` switches to a custom CNN (FastAPI) endpoint with no UI changes.
+
+```ts
+/**
+ * Grain analysis service layer.
+ *
+ * Everything the UI needs from the "AI" side lives behind these functions.
+ * To go live with a custom model, set VITE_CNN_ENDPOINT to the FastAPI/CNN
+ * inference URL — analyzeGrainSample will POST the image there instead of
+ * using Lovable AI vision. No component code needs to change.
+ */
+
+export type DefectBreakdown = {
+  broken: number;
+  chalky: number;
+  foreign: number;
+  immature: number;
+};
+
+export type Grade = "A" | "B" | "C" | "Reject";
+
+export type AnalysisResult = {
+  grade: Grade;
+  qualityScore: number;
+  qualified: boolean;
+  defects: DefectBreakdown;
+  reason?: string | undefined;
+};
+
+export type CnnPrediction = {
+  defects: DefectBreakdown;
+};
+
+const CNN_ENDPOINT = import.meta.env["VITE_CNN_ENDPOINT"] as string | undefined;
+
+/** Sends the sample image to the CNN inference endpoint. */
+export async function predictDefects(file: File): Promise<CnnPrediction> {
+  const body = new FormData();
+  body.append("image", file);
+  const res = await fetch(CNN_ENDPOINT!, { method: "POST", body });
+  if (!res.ok) throw new Error(`CNN inference failed (${res.status})`);
+  return (await res.json()) as CnnPrediction;
+}
+
+export function gradeFromScore(score: number): Grade {
+  if (score < 55) return "Reject";
+  if (score >= 85) return "A";
+  if (score >= 70) return "B";
+  return "C";
+}
+
+export function scoreSample(defects: DefectBreakdown): number {
+  const defectPenalty =
+    defects.broken * 1.4 + defects.chalky * 1.2 + defects.foreign * 2.2 + defects.immature * 1.3;
+  return +Math.max(0, Math.min(100, 100 - defectPenalty)).toFixed(1);
+}
+
+async function toDataUrl(file: File, max = 1024): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+/**
+ * Full pipeline: image defects -> grade + Healthy/Not healthy verdict.
+ * Uses the custom CNN when VITE_CNN_ENDPOINT is set, otherwise Lovable AI vision.
+ */
+export async function analyzeGrainSample(file: File): Promise<AnalysisResult> {
+  let defects: DefectBreakdown;
+  let visuallyHealthy = true;
+  let reason: string | undefined;
+
+  if (CNN_ENDPOINT) {
+    defects = (await predictDefects(file)).defects;
+  } else {
+    const { assessGrainWithAI } = await import("./grain-ai.functions");
+    const ai = await assessGrainWithAI({ data: { imageDataUrl: await toDataUrl(file) } });
+    if (!ai.isGrainImage) throw new Error("NOT_GRAIN");
+    defects = { broken: ai.broken, chalky: ai.chalky, foreign: ai.foreign, immature: ai.immature };
+    visuallyHealthy = ai.healthy;
+    reason = ai.reason;
+  }
+
+  const qualityScore = scoreSample(defects);
+  const grade = gradeFromScore(qualityScore);
+  return {
+    grade,
+    qualityScore,
+    defects,
+    reason,
+    qualified: visuallyHealthy && grade !== "Reject",
+  };
+}
+```
+
+
+### B.4 Data access layer
+`src/lib/scan-store.ts`
+
+Saves and reads scans from Supabase; thumbnails are kept on-device.
+
+```ts
+import { supabase } from "@/integrations/supabase/client";
+import type { AnalysisResult, DefectBreakdown, Grade } from "./grain-analysis";
+
+export type ScanRecord = {
+  id: string;
+  created_at: string;
+  grade: Grade;
+  quality_score: number;
+  qualified: boolean;
+  broken_pct: number;
+  chalky_pct: number;
+  foreign_pct: number;
+  immature_pct: number;
+};
+
+const DEVICE_KEY = "grainsense.device";
+const THUMB_PREFIX = "grainsense.thumb.";
+
+export function getDeviceId(): string {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+/** Downscaled sample thumbnail kept on-device (keeps the app fast on slow connections). */
+export function saveThumbnail(id: string, dataUrl: string) {
+  try {
+    localStorage.setItem(THUMB_PREFIX + id, dataUrl);
+  } catch {
+    /* quota — thumbnails are optional */
+  }
+}
+
+export function getThumbnail(id: string): string | null {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(THUMB_PREFIX + id);
+}
+
+export async function makeThumbnail(file: File, max = 480): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.7);
+}
+
+export async function saveScan(result: AnalysisResult): Promise<ScanRecord> {
+  const { data, error } = await supabase
+    .from("grain_scans")
+    .insert({
+      device_id: getDeviceId(),
+      grade: result.grade,
+      quality_score: result.qualityScore,
+      qualified: result.qualified,
+      broken_pct: result.defects.broken,
+      chalky_pct: result.defects.chalky,
+      foreign_pct: result.defects.foreign,
+      immature_pct: result.defects.immature,
+    })
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data as unknown as ScanRecord;
+}
+
+export async function listScans(): Promise<ScanRecord[]> {
+  const { data, error } = await supabase
+    .from("grain_scans")
+    .select("*")
+    .eq("device_id", getDeviceId())
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as ScanRecord[];
+}
+
+export async function getScan(id: string): Promise<ScanRecord | null> {
+  const { data, error } = await supabase.from("grain_scans").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return (data as unknown as ScanRecord) ?? null;
+}
+
+export function defectsOf(scan: ScanRecord): DefectBreakdown {
+  return {
+    broken: Number(scan.broken_pct),
+    chalky: Number(scan.chalky_pct),
+    foreign: Number(scan.foreign_pct),
+    immature: Number(scan.immature_pct),
+  };
+}
+
+const REASON_PREFIX = "grainsense.reason.";
+export function saveReason(id: string, reason: string) {
+  try {
+    localStorage.setItem(REASON_PREFIX + id, reason);
+  } catch {
+    /* optional */
+  }
+}
+export function getReason(id: string): string | null {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(REASON_PREFIX + id);
+}
+```
+
+
+### B.5 Database schema (PostgreSQL / Supabase)
+`supabase/migrations/20260820105102_...sql` and `drizzle/migrations/`
+
+```sql
+CREATE TABLE public.grain_scans (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  device_id TEXT NOT NULL,
+  image_url TEXT,
+  moisture NUMERIC NOT NULL,
+  grade TEXT NOT NULL,
+  quality_score NUMERIC NOT NULL,
+  qualified BOOLEAN NOT NULL DEFAULT false,
+  broken_pct NUMERIC NOT NULL DEFAULT 0,
+  chalky_pct NUMERIC NOT NULL DEFAULT 0,
+  foreign_pct NUMERIC NOT NULL DEFAULT 0,
+  immature_pct NUMERIC NOT NULL DEFAULT 0,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+);
+
+GRANT SELECT, INSERT ON public.grain_scans TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.grain_scans TO authenticated;
+GRANT ALL ON public.grain_scans TO service_role;
+
+ALTER TABLE public.grain_scans ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Anyone can create a scan" ON public.grain_scans FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY "Anyone can read scans" ON public.grain_scans FOR SELECT TO anon, authenticated USING (true);
+
+CREATE INDEX grain_scans_device_idx ON public.grain_scans (device_id, created_at DESC);
+
+-- Later migrations: moisture column deprecated
+COMMENT ON COLUMN public.grain_scans.moisture IS 'DEPRECATED: moisture module removed from the app; column unused, kept for historical rows.';
+ALTER TABLE public.grain_scans ALTER COLUMN moisture DROP NOT NULL;
+```
